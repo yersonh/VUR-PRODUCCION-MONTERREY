@@ -350,7 +350,7 @@ export default function RadicadoDetalle() {
                             <span className="text-slate-700">{item.descripcion}</span>
                             {item.tipo_id && (
                               <span className="text-[10px] font-medium text-slate-400 uppercase tracking-wide">
-                                {tiposAnexo.find(t => t.id === item.tipo_id)?.descripcion ?? `Tipo #${item.tipo_id}`}
+                                {tiposAnexo.find(t => t.id === Number(item.tipo_id))?.descripcion ?? `Tipo #${item.tipo_id}`}
                               </span>
                             )}
                           </div>

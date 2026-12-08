@@ -1575,7 +1575,8 @@ export default function RadicadoNuevo() {
                                 && watch('tipo_correspondencia_id') === TIPO_CORRESPONDENCIA_RESIDENCIA_ID
                               ) {
                                 validarCedulaAnexo(updated[idx].archivo)
-                              } else {
+                              } else if (anexosItems[idx].tipo_id === TIPO_ANEXO_CEDULA_ID) {
+                                // Solo se invalida si este anexo era la cédula
                                 setCedulaAnexoEstado(null)
                               }
                             }}
@@ -1599,7 +1600,7 @@ export default function RadicadoNuevo() {
                                 && watch('tipo_correspondencia_id') === TIPO_CORRESPONDENCIA_RESIDENCIA_ID
                               ) {
                                 validarCedulaAnexo(archivo)
-                              } else {
+                              } else if (updated[idx].tipo_id === TIPO_ANEXO_CEDULA_ID) {
                                 setCedulaAnexoEstado(null)
                               }
                               syncAnexos(updated)

@@ -425,7 +425,7 @@ class RadicadoService
 
             return [
                 'descripcion'  => $item['descripcion'] ?? '',
-                'tipo_id'      => $item['tipo_id'] ?? null,
+                'tipo_id'      => isset($item['tipo_id']) ? (int) $item['tipo_id'] : null,
                 'documento_id' => $documentoId,
             ];
         })->all();
