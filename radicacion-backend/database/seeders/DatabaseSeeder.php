@@ -114,37 +114,35 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // Usuario ADMIN
-        $adminRole    = Role::where('nombre', 'ADMIN')->first();
-        $operRole     = Role::where('nombre', 'OPERADOR')->first();
-
-        User::firstOrCreate(
-            ['email' => 'admin@monterrey.gov.co'],
-            [
-                'name'           => 'Administrador Sistema',
-                'password'       => Hash::make('Admin2026*'),
-                'role_id'        => $adminRole?->id,
-                'activo'         => true,
-            ]
-        );
-
-        User::firstOrCreate(
-            ['email' => 'operador@monterrey.gov.co'],
-            [
-                'name'           => 'Operador Radicación',
-                'password'       => Hash::make('Operador2026*'),
-                'role_id'        => $operRole?->id,
-                'activo'         => true,
-            ]
-        );
+        // Usuarios iniciales. Las contraseñas vienen de ADMIN_PASSWORD y
+        // OPERADOR_PASSWORD: nunca se escriben en el código ni en los logs.
+        $this->crearUsuario('admin@monterrey.gov.co', 'Administrador Sistema', 'ADMIN', 'ADMIN_PASSWORD', config('seed.admin_password'));
+        $this->crearUsuario('operador@monterrey.gov.co', 'Operador Radicación', 'OPERADOR', 'OPERADOR_PASSWORD', config('seed.operador_password'));
 
         $this->command->info('✓ Seed completado');
-        $this->command->table(
-            ['Usuario', 'Contraseña', 'Rol'],
-            [
-                ['admin@monterrey.gov.co',    'Admin2026*',    'ADMIN'],
-                ['operador@monterrey.gov.co', 'Operador2026*', 'OPERADOR'],
-            ]
-        );
+    }
+
+    /** No cambia usuarios existentes, así que es seguro ejecutarlo en cada despliegue. */
+    private function crearUsuario(string $email, string $nombre, string $rol, string $variable, ?string $password): void
+    {
+        if (User::where('email', $email)->exists()) {
+            return;
+        }
+
+        if (strlen((string) $password) < 10) {
+            $this->command->warn("No se creó {$email}: defina {$variable} con al menos 10 caracteres.");
+
+            return;
+        }
+
+        User::create([
+            'email'    => $email,
+            'name'     => $nombre,
+            'password' => Hash::make($password),
+            'role_id'  => Role::where('nombre', $rol)->first()?->id,
+            'activo'   => true,
+        ]);
+
+        $this->command->info("Usuario creado: {$email}");
     }
 }

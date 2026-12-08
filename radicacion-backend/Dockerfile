@@ -46,6 +46,10 @@ RUN echo "opcache.enable=1" >> /usr/local/etc/php/conf.d/opcache.ini \
  && echo "opcache.max_accelerated_files=10000" >> /usr/local/etc/php/conf.d/opcache.ini \
  && echo "opcache.validate_timestamps=0" >> /usr/local/etc/php/conf.d/opcache.ini
 
+# ── Límites de subida ──────────────────────────────────────────────
+# PHP trae 2 MB por defecto; la app acepta PDF de hasta 20 MB y nginx 50 MB por envío
+RUN printf 'upload_max_filesize=20M\npost_max_size=50M\n' > /usr/local/etc/php/conf.d/uploads.ini
+
 # ── Código de la aplicación ────────────────────────────────────────
 WORKDIR /app
 
