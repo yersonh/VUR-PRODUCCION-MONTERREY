@@ -96,15 +96,6 @@ class PdfStorageService
                 $pdf->AddPage($tamano['orientation'], [$tamano['width'], $tamano['height']]);
                 $pdf->useTemplate($idPlantilla);
 
-                if (config('demo.activo')) {
-                    // Fuente estándar de FPDF: solo admite Latin-1
-                    $pdf->SetFont('Helvetica', 'B', 13);
-                    $pdf->SetTextColor(185, 28, 28);
-                    $pdf->SetAutoPageBreak(false);
-                    $pdf->SetXY(0, $tamano['height'] - 9);
-                    $pdf->Cell($tamano['width'], 6, mb_convert_encoding('DOCUMENTO DE DEMOSTRACIÓN - SIN VALIDEZ OFICIAL', 'ISO-8859-1', 'UTF-8'), 0, 0, 'C');
-                }
-
                 // El QR solo va en la primera página — es la única que se
                 // verifica, no tiene sentido repetirlo en anexos de varias páginas.
                 if ($pagina === 1) {
